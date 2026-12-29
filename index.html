@@ -153,6 +153,9 @@
     background:#fff7e6;border:1px solid #f0dfb8;color:#7a5200;border-radius:12px;
     padding:8px 10px;font-size:12px;margin:8px 0
   }
+  .loading{display:flex;flex-direction:column;align-items:center;gap:12px;padding:56px 0;color:var(--ink-2);font-size:13px}
+  .spin{width:26px;height:26px;border-radius:50%;border:3px solid #dcebdf;border-top-color:var(--green);animation:sp .8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -247,7 +250,8 @@ function fmtDateTime(iso){
   var d = new Date(iso);
   if(isNaN(d)) return "";
   try{
-    return new Intl.DateTimeFormat("ar-EG",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Africa/Cairo"}).format(d);
+    var s = d.toLocaleString("en-GB",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Africa/Cairo"});
+    return s.replace(","," ·");
   }catch(e){ return d.toLocaleString(); }
 }
 function fmtPriceDate(ddmmyyyy){
@@ -316,7 +320,7 @@ function load(){
     applyData(cached.data, cached.ts, false);
     document.getElementById("countline").textContent = "بيحمّل التحديث…";
   }else{
-    document.getElementById("countline").textContent = "بيحمّل…";
+    document.getElementById("list").innerHTML = '<div class="loading"><div class="spin"></div>بيحمّل الكتالوج…</div>';
   }
   fetch(CATALOG_URL, {cache:"no-store"})
     .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
@@ -351,6 +355,7 @@ function filter(){
   document.getElementById("branchhint").textContent = branch ? ("فرع: "+branch) : "";
   updateCount();
   more();
+  if(window.scrollY > 0) window.scrollTo(0,0);
 }
 function updateCount(){
   var total = items.length;
