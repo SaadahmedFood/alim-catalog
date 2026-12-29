@@ -515,7 +515,8 @@ function openItem(it){
   var stockRows = (it.stocks||[]).slice().sort(function(a,b){ return (b.unrestricted||0)-(a.unrestricted||0); })
     .map(function(s){
       return "<tr><td>"+esc(s.site)+'</td><td class="num">'+egp(s.unrestricted||0)+
-        '</td><td class="num">'+egp(s.restricted||0)+'</td><td class="num">'+egp(s.transit||0)+"</td></tr>";
+        '</td><td class="num">'+egp(s.restricted||0)+'</td><td class="num">'+egp(s.transit||0)+
+        '</td><td class="num">'+egp(s.blocked||0)+"</td></tr>";
     }).join("");
   var cp = cash(it), ip = instPrice(it);
   document.getElementById("sheetbody").innerHTML =
@@ -524,7 +525,7 @@ function openItem(it){
       '<div class="h"><h2>'+esc(it.description)+"</h2>"+
         '<div class="kv">الارتكال: <b>'+esc(it.article)+"</b></div>"+
         (it._size?'<div class="kv">المقاس: <b>'+esc(it._size)+'</b> · الماركة: <b>'+esc(it._brand)+"</b></div>":"")+
-        '<div class="kv">المتاح: <b>'+egp(it.totalUnrestricted||0)+'</b> · محجوز: <b>'+egp(it.totalRestricted||0)+'</b> · في الطريق: <b>'+egp(it.totalTransit||0)+"</b></div>"+
+        '<div class="kv">المتاح: <b>'+egp(it.totalUnrestricted||0)+'</b> · محجوز: <b>'+egp(it.totalRestricted||0)+'</b> · في الطريق: <b>'+egp(it.totalTransit||0)+'</b> · محظور: <b>'+egp(it.totalBlocked||0)+"</b></div>"+
       "</div></div>"+
     '<div class="pricecards">'+
       '<div class="pricecard cash"><div class="l">كاش</div><div class="v">'+(cp!=null?egp(cp)+" ج":"—")+"</div></div>"+
@@ -532,8 +533,8 @@ function openItem(it){
     "</div>"+
     '<div class="sec"><h3>الأسعار</h3><table><thead><tr><th>القائمة</th><th>كاش</th><th>تقسيط</th><th>آخر تحديث</th></tr></thead><tbody>'+
       (rows||'<tr><td colspan="4">مفيش سعر مسجل للصنف ده</td></tr>')+"</tbody></table></div>"+
-    '<div class="sec"><h3>المخزون في الفروع</h3><table><thead><tr><th>الفرع</th><th>متاح</th><th>محجوز</th><th>في الطريق</th></tr></thead><tbody>'+
-      (stockRows||'<tr><td colspan="4">مفيش مخزون</td></tr>')+"</tbody></table></div>"+
+    '<div class="sec"><h3>المخزون في الفروع</h3><table><thead><tr><th>الفرع</th><th>متاح</th><th>محجوز</th><th>في الطريق</th><th>محظور</th></tr></thead><tbody>'+
+      (stockRows||'<tr><td colspan="5">مفيش مخزون</td></tr>')+"</tbody></table></div>"+
     '<div class="sec"><h3>النسخ للواتساب</h3>'+
       '<div class="controls">'+
         '<div class="field"><label>الكمية</label><input id="qty" type="number" inputmode="numeric" min="1" value="1"></div>'+
