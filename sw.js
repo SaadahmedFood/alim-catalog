@@ -1,8 +1,8 @@
 /* Alim catalog — offline shell only.
    The catalog itself is always fetched live; nothing about prices is cached here
    beyond what the page already keeps in localStorage. */
-var SHELL = "alim-shell-v1";
-var FILES = ["./", "./index.html", "./icon-192.png", "./icon-180.png", "./manifest.webmanifest"];
+var SHELL = "alim-shell-v2";
+var FILES = ["./", "./index.html", "./icon-192.png", "./icon-180.png", "./manifest.webmanifest", "./logo.png"];
 
 self.addEventListener("install", function(e){
   e.waitUntil(
