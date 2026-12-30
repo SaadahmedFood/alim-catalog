@@ -527,7 +527,7 @@ function openItem(it){
       '<div class="h"><h2>'+esc(it.description)+"</h2>"+
         '<div class="kv">الارتكال: <b>'+esc(it.article)+"</b></div>"+
         (it._size?'<div class="kv">المقاس: <b>'+esc(it._size)+'</b> · الماركة: <b>'+esc(it._brand)+"</b></div>":"")+
-        '<div class="kv stats"><span>المتاح: <b>'+egp(it.totalUnrestricted||0)+'</b></span><span>محجوز: <b>'+egp(it.totalRestricted||0)+'</b></span><span>في الطريق: <b>'+egp(it.totalTransit||0)+'</b></span><span>محظور: <b>'+egp(it.totalBlocked||0)+"</b></span></div>"+
+        '<div class="kv stats"><span>المتاح: <b>'+egp(it.totalUnrestricted||0)+'</b></span><span>محجوز: <b>'+egp(it.totalRestricted||0)+'</b></span><span>في الطريق: <b>'+egp(it.totalTransit||0)+'</b></span><span>مغلق: <b>'+egp(it.totalBlocked||0)+"</b></span></div>"+
       "</div></div>"+
     '<div class="pricecards">'+
       '<div class="pricecard cash"><div class="l">كاش</div><div class="v">'+(cp!=null?egp(cp)+" ج":"—")+"</div></div>"+
@@ -535,7 +535,7 @@ function openItem(it){
     "</div>"+
     '<div class="sec"><h3>الأسعار</h3><table><thead><tr><th>القائمة</th><th>كاش</th><th>تقسيط</th><th>آخر تحديث</th></tr></thead><tbody>'+
       (rows||'<tr><td colspan="4">مفيش سعر مسجل للصنف ده</td></tr>')+"</tbody></table></div>"+
-    '<div class="sec"><h3>المخزون في الفروع</h3><table><thead><tr><th>الفرع</th><th>متاح</th><th>محجوز</th><th>في الطريق</th><th>محظور</th></tr></thead><tbody>'+
+    '<div class="sec"><h3>المخزون في الفروع</h3><table><thead><tr><th>الفرع</th><th>متاح</th><th>محجوز</th><th>في الطريق</th><th>مغلق</th></tr></thead><tbody>'+
       (stockRows||'<tr><td colspan="5">مفيش مخزون</td></tr>')+"</tbody></table></div>"+
     '<div class="sec"><h3>النسخ للواتساب</h3>'+
       '<div class="controls">'+
