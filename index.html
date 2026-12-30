@@ -156,6 +156,8 @@
   .hero h2{font-size:15px;margin:2px 0 6px;line-height:1.4;color:var(--text)}
   .kv{font-size:12.5px;color:var(--muted);margin-top:2px}
   .kv b{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
+  .kv.stats{display:flex;flex-wrap:wrap;gap:2px 12px}
+  .kv.stats span{white-space:nowrap}
   .pricecards{display:flex;gap:10px;margin-top:12px}
   .pricecard{flex:1;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
   .pricecard .l{font-size:11.5px;color:var(--muted)}
@@ -525,7 +527,7 @@ function openItem(it){
       '<div class="h"><h2>'+esc(it.description)+"</h2>"+
         '<div class="kv">الارتكال: <b>'+esc(it.article)+"</b></div>"+
         (it._size?'<div class="kv">المقاس: <b>'+esc(it._size)+'</b> · الماركة: <b>'+esc(it._brand)+"</b></div>":"")+
-        '<div class="kv">المتاح: <b>'+egp(it.totalUnrestricted||0)+'</b> · محجوز: <b>'+egp(it.totalRestricted||0)+'</b> · في الطريق: <b>'+egp(it.totalTransit||0)+'</b> · محظور: <b>'+egp(it.totalBlocked||0)+"</b></div>"+
+        '<div class="kv stats"><span>المتاح: <b>'+egp(it.totalUnrestricted||0)+'</b></span><span>محجوز: <b>'+egp(it.totalRestricted||0)+'</b></span><span>في الطريق: <b>'+egp(it.totalTransit||0)+'</b></span><span>محظور: <b>'+egp(it.totalBlocked||0)+"</b></span></div>"+
       "</div></div>"+
     '<div class="pricecards">'+
       '<div class="pricecard cash"><div class="l">كاش</div><div class="v">'+(cp!=null?egp(cp)+" ج":"—")+"</div></div>"+
